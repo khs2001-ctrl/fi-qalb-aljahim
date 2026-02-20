@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>اشتري الكتاب — في قلب الجحيم</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700;900&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+  .buy-hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--black)}
+  .buy-hero-bg{position:absolute;inset:0;background-image:url('images/ritual-room.png');background-size:cover;background-position:center;filter:brightness(.14) saturate(.3);transform:scale(1.03)}
+  .buy-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(139,0,0,.1),rgba(5,3,5,.96) 70%)}
+  .buy-hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;align-items:center;max-width:1100px;padding:3rem;width:100%}
+  .bk-disp{text-align:center}
+  .bk-img{width:100%;max-width:300px;display:block;margin:0 auto;filter:drop-shadow(-20px 30px 70px rgba(139,0,0,.7));animation:bkF 5s ease-in-out infinite}
+  @keyframes bkF{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-20px) rotate(1deg)}}
+  .bpanel-title{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.8rem);color:var(--white);line-height:1.1;margin-bottom:1rem}
+  .bpanel-sub{color:var(--gold);font-size:1rem;margin-bottom:2rem;font-weight:600}
+  .bpanel-desc{color:var(--fog);font-size:.95rem;line-height:1.8;margin-bottom:2.5rem}
+  .buy-opts{display:flex;flex-direction:column;gap:1.2rem}
+  .buy-opt{display:flex;align-items:center;justify-content:space-between;text-decoration:none;border:1px solid rgba(200,132,26,.2);padding:1.3rem 1.8rem;transition:all .35s var(--transition);position:relative;overflow:hidden}
+  .buy-opt::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,0,0,.1),transparent);opacity:0;transition:opacity .3s}
+  .buy-opt:hover{border-color:var(--gold)}
+  .buy-opt:hover::before{opacity:1}
+  .bon{font-family:var(--font-display);font-size:1.3rem;color:var(--white);display:block;margin-bottom:.2rem}
+  .bou{font-size:.78rem;color:var(--fog);opacity:.6}
+  .bo-arr{color:var(--gold);font-size:1.5rem;transition:transform .3s}
+  .buy-opt:hover .bo-arr{transform:translateX(-8px)}
+  /* details */
+  .det-s{padding:6rem 3rem;max-width:1000px;margin:0 auto}
+  .det-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+  .det-c{text-align:center;padding:2rem;border:1px solid rgba(255,255,255,.05);position:relative}
+  .det-c::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--crimson),var(--gold))}
+  .det-ico{font-size:2rem;margin-bottom:1rem;display:block}
+  .det-lbl{font-size:.7rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:.4rem}
+  .det-val{font-family:var(--font-display);font-size:1.2rem;color:var(--white)}
+  /* reviews */
+  .rev-s{padding:6rem 3rem;background:var(--dark);position:relative}
+  .rev-s::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--crimson),transparent)}
+  .rev-in{max-width:1000px;margin:0 auto}
+  .rev-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:3rem}
+  .rev-c{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);padding:2rem}
+  .rev-stars{color:var(--gold);font-size:.9rem;margin-bottom:1rem;display:block}
+  .rev-txt{color:var(--fog);font-size:.95rem;line-height:1.85;font-style:italic;margin-bottom:1.2rem}
+  .rev-auth{color:var(--parchment);font-size:.85rem;font-weight:600}
+  .rev-loc{color:rgba(184,196,204,.4);font-size:.75rem;font-weight:400}
+  /* faq */
+  .faq-s{padding:6rem 3rem;max-width:800px;margin:0 auto}
+  .faq-i{border-bottom:1px solid rgba(255,255,255,.05);padding:1.8rem 0}
+  .faq-q{font-family:var(--font-display);font-size:1.2rem;color:var(--white);margin-bottom:.8rem}
+  .faq-a{color:var(--fog);font-size:.92rem;line-height:1.8}
+  /* final cta */
+  .final-cta{padding:6rem 3rem;text-align:center;background:rgba(139,0,0,.08)}
+  .section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);color:var(--white);margin-bottom:.5rem}
+  .section-sub{color:var(--fog);font-size:1rem;margin-bottom:4rem}
+  .reveal{opacity:0;transform:translateY(30px);transition:all .8s var(--transition)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  @media(max-width:768px){.buy-hero-in{grid-template-columns:1fr;gap:3rem;padding:2rem 1.5rem}.det-g{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<nav class="mobile-menu">
+  <button class="close-menu">✕</button>
+  <ul class="mobile-menu-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="story.html">عالم الرواية</a></li>
+    <li><a href="teaser.html">مقتطفات</a></li>
+    <li><a href="author.html">الكاتبة</a></li>
+    <li><a href="buy.html">اشتري الكتاب</a></li>
+  </ul>
+</nav>
+
+<header class="nav">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L4 8V20L14 26L24 20V8L14 2Z" stroke="#c8841a" stroke-width="1.2"/><path d="M14 8L8 11.5V17.5L14 21L20 17.5V11.5L14 8Z" fill="rgba(139,0,0,.4)" stroke="#8b0000" stroke-width=".8"/><circle cx="14" cy="14" r="2" fill="#c8841a"/></svg>
+    في قلب الجحيم
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="story.html">عالم الرواية</a></li>
+    <li><a href="teaser.html">مقتطفات</a></li>
+    <li><a href="author.html">الكاتبة</a></li>
+    <li><a href="buy.html" class="nav-cta">اشتري الآن</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<!-- BUY HERO -->
+<section class="buy-hero">
+  <div class="buy-hero-bg"></div>
+  <div class="buy-hero-in">
+    <div class="bk-disp reveal">
+      <img class="bk-img" src="images/cover.jpeg" alt="في قلب الجحيم"/>
+    </div>
+    <div>
+      <h1 class="bpanel-title">احصل على<br/><span style="color:var(--crimson)">نسختك</span><br/>الآن</h1>
+      <p class="bpanel-sub">في قلب الجحيم · حنين سعد حايس · دار ملاذ للنشر</p>
+      <p class="bpanel-desc">رواية تحقيق جنائي تأخذك في رحلة داخل قرية تكتنفها الجرائم والأسرار. متاحة الآن من المنافذ الرسمية.</p>
+      <div class="buy-opts reveal" data-delay=".2">
+        <a href="https://bookbuzz.store/en/products/%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%AC%D8%AD%D9%8A%D9%85-%D8%AD%D9%86%D9%8A%D9%86-%D8%B3%D8%B9%D8%AF-%D8%AD%D8%A7%D9%8A%D8%B3-%D9%85%D9%84%D8%A7%D8%B0-%D9%84%D9%84%D9%86%D8%B4%D8%B1-%D9%88-%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-bookbuzz-store" target="_blank" class="buy-opt">
+          <div><span class="bon">📦 Book Buzz Store</span><span class="bou">bookbuzz.store</span></div>
+          <span class="bo-arr">←</span>
+        </a>
+        <a href="https://egbookfair.com" target="_blank" class="buy-opt">
+          <div><span class="bon">🏛️ معرض الكتاب المصري</span><span class="bou">egbookfair.com</span></div>
+          <span class="bo-arr">←</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK DETAILS -->
+<section class="det-s">
+  <div class="reveal" style="text-align:center"><h2 class="section-title">تفاصيل الكتاب</h2></div>
+  <div class="det-g">
+    <div class="det-c reveal"><span class="det-ico">📝</span><span class="det-lbl">الكاتبة</span><span class="det-val">حنين سعد حايس</span></div>
+    <div class="det-c reveal" data-delay=".1"><span class="det-ico">🏢</span><span class="det-lbl">الناشر</span><span class="det-val">دار ملاذ للنشر والتوزيع</span></div>
+    <div class="det-c reveal" data-delay=".2"><span class="det-ico">📅</span><span class="det-lbl">سنة النشر</span><span class="det-val">٢٠٢٦</span></div>
+    <div class="det-c reveal" data-delay=".1"><span class="det-ico">🎭</span><span class="det-lbl">النوع الأدبي</span><span class="det-val">تحقيق جنائي / تشويق نفسي</span></div>
+    <div class="det-c reveal" data-delay=".2"><span class="det-ico">🌐</span><span class="det-lbl">اللغة</span><span class="det-val">العربية</span></div>
+    <div class="det-c reveal" data-delay=".3"><span class="det-ico">🏆</span><span class="det-lbl">عُرض في</span><span class="det-val">معرض القاهرة الدولي ٢٠٢٦</span></div>
+  </div>
+</section>
+
+<!-- REVIEWS - Egyptian dialect -->
+<section class="rev-s">
+  <div class="rev-in">
+    <div class="reveal" style="text-align:center">
+      <h2 class="section-title">بيقولوا إيه عنها</h2>
+      <p class="section-sub">قراء شافوا الرواية في المعرض</p>
+    </div>
+    <div class="rev-g">
+      <div class="rev-c reveal">
+        <span class="rev-stars">★★★★★</span>
+        <p class="rev-txt">"والله ما توقعت كده. من أول صفحة حسيت إن فيه حاجة غلط وما قدرتش أوقف. الجو بتاعها كتّر خيرها مضحكتنيش ولا دقيقة."</p>
+        <span class="rev-auth">نورا م. <span class="rev-loc">· مدينة نصر، القاهرة</span></span>
+      </div>
+      <div class="rev-c reveal" data-delay=".1">
+        <span class="rev-stars">★★★★★</span>
+        <p class="rev-txt">"حنين بنت كام سنة وبتكتب بشكل محترف كده؟ القصة مشدّاني من أولها لآخرها. الجزء بتاع الأدلة خصوصاً كان عبقري."</p>
+        <span class="rev-auth">محمد ع. <span class="rev-loc">· المنصورة</span></span>
+      </div>
+      <div class="rev-c reveal" data-delay=".2">
+        <span class="rev-stars">★★★★☆</span>
+        <p class="rev-txt">"لقيتها بالصدفة في المعرض وأنا بدور على حاجة تانية. اشتريتها وخلصتها في يومين. الغموض واضح إن الكاتبة عارفة هي بتعمل إيه."</p>
+        <span class="rev-auth">سارة ط. <span class="rev-loc">· الإسكندرية</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-s">
+  <div class="reveal" style="text-align:center;margin-bottom:3rem"><h2 class="section-title">أسئلة شائعة</h2></div>
+  <div class="faq-i reveal"><div class="faq-q">من أي عمر تناسب هذه الرواية؟</div><p class="faq-a">مناسبة لعمر ١٦ سنة فأكبر. فيها مشاهد جريمة وتحقيق لكنها خالية من أي محتوى صريح.</p></div>
+  <div class="faq-i reveal"><div class="faq-q">هل هي رواية مستقلة أم سلسلة؟</div><p class="faq-a">رواية مستقلة كاملة بداية ونهاية. تقدر تقرأها بدون أي خلفية مسبقة.</p></div>
+  <div class="faq-i reveal"><div class="faq-q">هل الشحن متاح خارج مصر؟</div><p class="faq-a">تواصل مع المنافذ الرسمية مباشرةً للاستفسار عن الشحن الخارجي.</p></div>
+  <div class="faq-i reveal"><div class="faq-q">هل هناك نسخة إلكترونية؟</div><p class="faq-a">النسخة الورقية متاحة حالياً. تواصل مع دار ملاذ للاستفسار عن النسخ الإلكترونية.</p></div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="reveal">
+    <h2 class="section-title">لا تنتظر أكثر</h2>
+    <p style="color:var(--fog);margin:1rem 0 2.5rem;font-size:1.05rem">الجحيم لن ينتظرك — اقتحمه الآن</p>
+    <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap">
+      <a href="https://bookbuzz.store/en/products/%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%AC%D8%AD%D9%8A%D9%85-%D8%AD%D9%86%D9%8A%D9%86-%D8%B3%D8%B9%D8%AF-%D8%AD%D8%A7%D9%8A%D8%B3-%D9%85%D9%84%D8%A7%D8%B0-%D9%84%D9%84%D9%86%D8%B4%D8%B1-%D9%88-%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-bookbuzz-store" target="_blank" class="btn-primary"><span>Book Buzz 🔗</span></a>
+      <a href="https://egbookfair.com" target="_blank" class="btn-secondary">معرض الكتاب المصري 🔗</a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#020102;border-top:1px solid rgba(139,0,0,.2);padding:2rem 3rem">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+    <span style="color:var(--fog);font-size:.8rem;opacity:.5">© ٢٠٢٦ في قلب الجحيم · حنين سعد حايس · دار ملاذ للنشر</span>
+    <span style="color:var(--fog);font-size:.8rem;opacity:.5">Design by <strong style="color:var(--gold)">Khalid Hassan</strong></span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting) en.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>{if(el.dataset.delay) el.style.transitionDelay=el.dataset.delay+'s';obs.observe(el);});
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مقتطفات — في قلب الجحيم</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700;900&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+  .tsr-hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:var(--black)}
+  .tsr-bg{position:absolute;inset:0;background-image:url('images/abandoned-room.png');background-size:cover;background-position:center;filter:brightness(.18) saturate(.4)}
+  .tsr-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(139,0,0,.12),rgba(5,3,5,.96))}
+  .tsr-content{position:relative;z-index:2;text-align:center;max-width:800px;padding:3rem 2rem}
+  .tsr-eyebrow{font-family:var(--font-accent);font-size:.75rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:2rem;display:block;opacity:0;animation:fUp 1s .3s var(--transition) forwards}
+  .tsr-title{font-family:var(--font-display);font-size:clamp(3rem,8vw,6rem);color:var(--white);line-height:1.1;margin-bottom:2rem;opacity:0;animation:fUp 1s .6s var(--transition) forwards}
+  .tsr-title span{color:var(--crimson)}
+  .tsr-sub{color:var(--fog);font-size:1.1rem;line-height:1.8;max-width:600px;margin:0 auto 3rem;opacity:0;animation:fUp 1s .9s var(--transition) forwards}
+  .tsr-warn{display:inline-flex;align-items:center;gap:.8rem;border:1px solid rgba(200,132,26,.3);padding:.8rem 1.5rem;color:var(--gold);font-size:.8rem;letter-spacing:.1em;opacity:0;animation:fUp 1s 1.2s var(--transition) forwards}
+  @keyframes fUp{to{opacity:1;transform:translateY(0)}}
+
+  /* page sections */
+  .tsr-intro{padding:5rem 3rem;max-width:800px;margin:0 auto;text-align:center}
+  .tsr-intro p{color:var(--fog);font-size:1.05rem;line-height:1.9}
+  .tsr-intro strong{color:var(--parchment)}
+
+  /* excerpt cards */
+  .excerpts{padding:4rem 3rem;max-width:1000px;margin:0 auto}
+  .ex-chapter{margin-bottom:5rem;opacity:0;transform:translateY(30px);transition:all .9s var(--transition)}
+  .ex-chapter.visible{opacity:1;transform:translateY(0)}
+  .ex-hdr{display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(139,0,0,.25)}
+  .ex-num{font-family:var(--font-accent);font-size:2.5rem;color:rgba(139,0,0,.3);line-height:1;min-width:60px;text-align:center}
+  .ex-meta{}
+  .ex-label{font-family:var(--font-accent);font-size:.65rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:.3rem;display:block}
+  .ex-title{font-family:var(--font-display);font-size:1.8rem;color:var(--white)}
+  .ex-body{position:relative;background:rgba(255,255,255,.02);border-right:3px solid var(--crimson);padding:2.5rem 2.5rem 2.5rem 1.5rem}
+  .ex-body::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(139,0,0,.04),transparent);pointer-events:none}
+  .ex-text{font-family:var(--font-display);font-size:1.15rem;color:var(--parchment);line-height:2.2;font-style:italic;margin-bottom:1.5rem}
+  .ex-text em{color:var(--white);font-style:normal;font-weight:700}
+  .ex-mood{display:flex;align-items:center;gap:.7rem;font-family:var(--font-accent);font-size:.65rem;letter-spacing:.25em;color:rgba(200,132,26,.5);text-transform:uppercase}
+  .ex-img{width:100%;height:200px;object-fit:cover;filter:brightness(.45) saturate(.5);margin-bottom:0;display:block}
+
+  /* teaser timeline */
+  .tsr-timeline{padding:5rem 3rem;max-width:900px;margin:0 auto}
+  .tl-hdr{text-align:center;margin-bottom:4rem}
+  .tl-item{display:flex;gap:2rem;margin-bottom:3.5rem;align-items:flex-start;opacity:0;transform:translateX(-20px);transition:all .7s var(--transition)}
+  .tl-item.visible{opacity:1;transform:translateX(0)}
+  .tl-icon{width:60px;height:60px;border:1px solid rgba(139,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:var(--dark);flex-shrink:0}
+  .tl-body{}
+  .tl-title{font-family:var(--font-display);font-size:1.3rem;color:var(--white);margin-bottom:.5rem}
+  .tl-text{color:var(--fog);font-size:.92rem;line-height:1.8}
+
+  /* tension meter */
+  .tension-s{padding:5rem 3rem;background:var(--dark);text-align:center}
+  .tension-in{max-width:700px;margin:0 auto}
+  .t-bar-wrap{background:rgba(255,255,255,.05);height:6px;border-radius:3px;margin:1.2rem 0;overflow:hidden}
+  .t-bar{height:100%;background:linear-gradient(to left,var(--crimson),var(--gold));border-radius:3px;width:0;transition:width 1.5s var(--transition)}
+  .t-bar.fill{width:var(--tw)}
+  .t-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--fog);opacity:.6}
+  .t-q{font-family:var(--font-display);font-size:1.1rem;color:var(--parchment);margin-bottom:.3rem}
+
+  /* CTA */
+  .tsr-cta{padding:7rem 3rem;text-align:center;position:relative;overflow:hidden}
+  .tsr-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(139,0,0,.18),transparent 70%)}
+  .tsr-cta-c{position:relative;z-index:2}
+
+  @media(max-width:768px){.ex-hdr{flex-direction:column;gap:.8rem}.tl-item{flex-direction:column;gap:1rem}}
+  </style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<nav class="mobile-menu">
+  <button class="close-menu">✕</button>
+  <ul class="mobile-menu-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="story.html">عالم الرواية</a></li>
+    <li><a href="teaser.html">مقتطفات</a></li>
+    <li><a href="author.html">الكاتبة</a></li>
+    <li><a href="buy.html">اشتري الكتاب</a></li>
+  </ul>
+</nav>
+
+<header class="nav">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L4 8V20L14 26L24 20V8L14 2Z" stroke="#c8841a" stroke-width="1.2"/><path d="M14 8L8 11.5V17.5L14 21L20 17.5V11.5L14 8Z" fill="rgba(139,0,0,.4)" stroke="#8b0000" stroke-width=".8"/><circle cx="14" cy="14" r="2" fill="#c8841a"/></svg>
+    في قلب الجحيم
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="story.html">عالم الرواية</a></li>
+    <li><a href="teaser.html">مقتطفات</a></li>
+    <li><a href="author.html">الكاتبة</a></li>
+    <li><a href="buy.html" class="nav-cta">اشتري الآن</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<!-- HERO -->
+<section class="tsr-hero">
+  <div class="tsr-bg"></div>
+  <div class="tsr-overlay"></div>
+  <div class="tsr-content">
+    <span class="tsr-eyebrow">مقتطفات تشويقية · بلا حرق للأحداث</span>
+    <h1 class="tsr-title">ادخل<br/><span>العالم</span></h1>
+    <p class="tsr-sub">نماذج من أجواء الرواية وعالمها المشوق. كلمات مختارة لتفتح لك باب الجحيم — دون أن تُخبرك بما في نهايته.</p>
+    <span class="tsr-warn">⚠️ لا حرق للأحداث · مجرد مذاق من الأجواء</span>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="tsr-intro">
+  <div class="reveal">
+    <p>تخيّل قرية تلفّها الأسرار. شوارع بلا أصوات بعد المغرب. بيوت تُغلق نوافذها حين تُذكر القضية. <strong>والجميع يعرف. لا أحد يتكلم.</strong></p>
+    <br/>
+    <p>هذه ليست حكاية عن اللعنة. هذه حكاية عمّن جرؤ على تحدي الخرافة وطرق باب الحقيقة حين أحجم عنها الجميع. اقرأ هذه المقتطفات — وقرر بنفسك.</p>
+  </div>
+</section>
+
+<!-- EXCERPTS -->
+<div class="excerpts">
+
+  <div class="ex-chapter">
+    <img class="ex-img" src="images/dark-village.jpg" alt=""/>
+    <div style="height:1px;background:linear-gradient(to right,var(--crimson),transparent);margin-bottom:0"></div>
+    <div class="ex-hdr">
+      <div class="ex-num">◆</div>
+      <div class="ex-meta">
+        <span class="ex-label">الافتتاحية · الجو العام</span>
+        <h2 class="ex-title">القرية التي لا ينام فيها أحد</h2>
+      </div>
+    </div>
+    <div class="ex-body">
+      <p class="ex-text">
+        كانت القرية تبدو عادية من بعيد. حجارة رمادية، شوارع ضيقة، وضباب دائم لا يعرف أحد من أين يأتي.
+        لكن حين تقترب، تشعر بشيء ما. شيء يجعل أقدامك تتوقف قبل أن يأمرها عقلك بذلك.
+        <em>صمت من نوع مختلف.</em> ليس صمت الهدوء — بل صمت من يعرف شيئاً ولا يريد أن يقوله.
+      </p>
+      <p class="ex-text">
+        كانت النوافذ تُغلق قبل أن تسقط الشمس. كانت الأبواب تُقفل بأكثر من قفل واحد.
+        وكان الأطفال — الذين لا يعرفون الكذب بعد — يرفضون اللعب قرب البئر القديم في وسط الساحة.
+      </p>
+      <div class="ex-mood"><span>🌫️</span><span>توتر · غموض · بداية</span></div>
+    </div>
+  </div>
+
+  <div class="ex-chapter">
+    <img class="ex-img" src="images/well-forest.png" alt=""/>
+    <div style="height:1px;background:linear-gradient(to right,var(--crimson),transparent);margin-bottom:0"></div>
+    <div class="ex-hdr">
+      <div class="ex-num">◆</div>
+      <div class="ex-meta">
+        <span class="ex-label">لحظة التحقيق · الأدلة</span>
+        <h2 class="ex-title">ما تقوله الأدلة حين يصمت الناس</h2>
+      </div>
+    </div>
+    <div class="ex-body">
+      <p class="ex-text">
+        كانت تعرف أن الناس يكذبون. أما الأدلة — <em>فلا تعرف الكذب</em>.
+        نظرت إلى البئر طويلاً. لم يكن مجرد بئر. كانت كل حجارته تحكي رواية مختلفة عمّا قاله السكان.
+      </p>
+      <p class="ex-text">
+        كانت اللعنة حقيقية. ليس بالمعنى الخرافي الذي يريحهم — بل بالمعنى الذي يرعبهم:
+        هناك من يصنع اللعنات. هناك من يستفيد من الخوف. وهناك دائماً دليل واحد لا يُمحى.
+      </p>
+      <div class="ex-mood"><span>🔍</span><span>تحليل · اكتشاف · تصاعد</span></div>
+    </div>
+  </div>
+
+  <div class="ex-chapter">
+    <img class="ex-img" src="images/old-door.jpg" alt=""/>
+    <div style="height:1px;background:linear-gradient(to right,var(--crimson),transparent);margin-bottom:0"></div>
+    <div class="ex-hdr">
+      <div class="ex-num">◆</div>
+      <div class="ex-meta">
+        <span class="ex-label">لحظة الخوف · مواجهة الظلام</span>
+        <h2 class="ex-title">الباب الذي لا يُفتح</h2>
+      </div>
+    </div>
+    <div class="ex-body">
+      <p class="ex-text">
+        قالوا لها: لا تفتحيه. قالوا إن من فتحه لم يعُد.
+        وقفت أمامه طويلاً. رأت في الخشب البالي كل سنوات الكذب المتراكمة.
+        ثم — كما تفعل دائماً حين يقول الجميع "لا" — <em>مدّت يدها ودفعت الباب.</em>
+      </p>
+      <p class="ex-text">
+        ما وجدته داخل تلك الغرفة لم يكن شبحاً. لم يكن لعنة.
+        كان شيئاً أشد رعباً من ذلك كله: كان دليلاً واضحاً يصرخ في وجه كل من آثر الصمت.
+      </p>
+      <div class="ex-mood"><span>💀</span><span>ذروة · تشويق · اكتشاف</span></div>
+    </div>
+  </div>
+
+  <div class="ex-chapter">
+    <img class="ex-img" src="images/carved-symbol.png" alt=""/>
+    <div style="height:1px;background:linear-gradient(to right,var(--crimson),transparent);margin-bottom:0"></div>
+    <div class="ex-hdr">
+      <div class="ex-num">◆</div>
+      <div class="ex-meta">
+        <span class="ex-label">الرمز والمعنى</span>
+        <h2 class="ex-title">حين تتكلم الجدران</h2>
+      </div>
+    </div>
+    <div class="ex-body">
+      <p class="ex-text">
+        وجدت الرمز منحوتاً في الحجر. نفس الرمز في ثلاثة أماكن مختلفة. لم يكن مصادفة.
+        في عالم الجريمة، <em>المصادفات تموت أول ما تبدأ التحقيقات</em>.
+        كان شخص ما يترك علامات. كان يريدها أن تجده.
+      </p>
+      <p class="ex-text">
+        وهنا سألت نفسها السؤال الذي غيّر كل شيء: هل جاءت هي لتحقق؟ أم جاءت لأن أحداً ما أراد لها أن تأتي؟
+      </p>
+      <div class="ex-mood"><span>🧩</span><span>لحظة محورية · تساؤل · ذكاء</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TENSION METER -->
+<section class="tension-s">
+  <div class="tension-in">
+    <div class="reveal" style="text-align:center;margin-bottom:3rem">
+      <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--white);margin-bottom:.5rem">ما ستشعر به وأنت تقرأ</h2>
+    </div>
+    <div class="reveal">
+      <p class="t-q">مستوى التشويق والترقب</p>
+      <div class="t-bar-wrap"><div class="t-bar" style="--tw:95%"></div></div>
+      <div class="t-labels"><span>هادئ</span><span>95٪ متوتر 🔥</span></div>
+    </div>
+    <div class="reveal" style="margin-top:2rem">
+      <p class="t-q">الرغبة في معرفة ما يلي</p>
+      <div class="t-bar-wrap"><div class="t-bar" style="--tw:98%"></div></div>
+      <div class="t-labels"><span>لا أبالي</span><span>لازم أعرف! 📖</span></div>
+    </div>
+    <div class="reveal" style="margin-top:2rem">
+      <p class="t-q">احتمالية أنك ستقرأ الليلة كلها</p>
+      <div class="t-bar-wrap"><div class="t-bar" style="--tw:89%"></div></div>
+      <div class="t-labels"><span>أنام عادي</span><span>89٪ صحيان 😅</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEASER TIMELINE - story beats without spoilers -->
+<section class="tsr-timeline">
+  <div class="tl-hdr reveal">
+    <h2 style="font-family:var(--font-display);font-size:2.2rem;color:var(--white);margin-bottom:.5rem">إيقاع الرواية</h2>
+    <p style="color:var(--fog)">كيف يتصاعد التوتر صفحة بعد صفحة</p>
+  </div>
+  <div class="tl-item">
+    <div class="tl-icon">📍</div>
+    <div class="tl-body"><h3 class="tl-title">الوصول</h3><p class="tl-text">أول خطوة في القرية. كل شيء يبدو عادياً. لكن شيئاً ما ينبّهك: هذا المكان ليس عادياً.</p></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-icon">🔇</div>
+    <div class="tl-body"><h3 class="tl-title">الصمت</h3><p class="tl-text">لا أحد يريد الكلام. لكل شخص قصته. ولكل قصة ثغرات لا تُخطئها عين المحققة.</p></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-icon">🔎</div>
+    <div class="tl-body"><h3 class="tl-title">الخيط الأول</h3><p class="tl-text">دليل واحد يكسر كل شيء. وحين تجده، تدرك أن اللعبة بدأت من قبل أن تصلي.</p></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-icon">🌀</div>
+    <div class="tl-body"><h3 class="tl-title">الدوامة</h3><p class="tl-text">كلما اقتربت من الحقيقة، ابتعدت عن الأمان. الخوف ليس من المجهول — بل مما ستكتشفه.</p></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-icon">⚡</div>
+    <div class="tl-body"><h3 class="tl-title">المواجهة</h3><p class="tl-text">اللحظة التي تلتقي فيها الأدلة كلها في مكان واحد. ولحظة تدرك أنك لم تكن مستعداً بما يكفي.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="tsr-cta">
+  <div class="tsr-cta-c">
+    <div class="reveal">
+      <span style="font-family:var(--font-accent);font-size:.7rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;display:block">هل أغرت فضولك؟</span>
+      <h2 style="font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5rem);color:var(--white);margin-bottom:.5rem;line-height:1.1">اقرأ الرواية<br/><span style="color:var(--crimson)">كاملةً</span></h2>
+      <p style="color:var(--fog);font-size:1.1rem;margin-bottom:3rem">هذه المقتطفات مجرد نافذة صغيرة. الصورة الكاملة في الكتاب.</p>
+      <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap">
+        <a href="buy.html" class="btn-primary"><span>🛒 اشتري الكتاب الآن</span></a>
+        <a href="story.html" class="btn-secondary">استكشف العالم</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft-wrap" style="background:#020102;border-top:1px solid rgba(139,0,0,.2);padding:2rem 3rem">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+    <span style="color:var(--fog);font-size:.8rem;opacity:.5">© ٢٠٢٦ في قلب الجحيم · حنين سعد حايس · دار ملاذ للنشر</span>
+    <span style="color:var(--fog);font-size:.8rem;opacity:.5">Design by <strong style="color:var(--gold)">Khalid Hassan</strong></span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// Tension bars fill on scroll
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      const bar = e.target.querySelector('.t-bar');
+      if(bar) setTimeout(()=>bar.classList.add('fill'),200);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal,.ex-chapter,.tl-item').forEach(el=>{
+  if(el.dataset.delay) el.style.transitionDelay=el.dataset.delay+'s';
+  obs.observe(el);
+});
+document.querySelectorAll('.tl-item').forEach((el,i)=>{el.style.transitionDelay=(i*.12)+'s';obs.observe(el);});
+</script>
+</body>
+</html>

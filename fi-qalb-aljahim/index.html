@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>في قلب الجحيم — رواية حنين سعد حايس</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700;900&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+  /* ----------- HERO ----------- */
+  .hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--black)}
+  .hero-bg{position:absolute;inset:0;background-image:url('images/medieval-village.png');background-size:cover;background-position:center;filter:brightness(.28) saturate(.5);transform:scale(1.06);animation:heroZoom 22s ease-in-out infinite alternate}
+  @keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1.14)}}
+  .hero-fog{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,3,5,.5) 0%,rgba(5,3,5,0) 30%,rgba(5,3,5,0) 60%,rgba(5,3,5,1) 100%)}
+  .hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(139,0,0,.1),transparent 65%);animation:gPulse 6s ease-in-out infinite}
+  @keyframes gPulse{0%,100%{opacity:.5}50%{opacity:1}}
+  .hero-content{position:relative;z-index:10;text-align:center;max-width:900px;padding:0 2rem}
+  .hero-eyebrow{font-family:var(--font-accent);font-size:.78rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:2.5rem;opacity:0;transform:translateY(20px);animation:fadeUp 1s .3s var(--transition) forwards}
+  .hero-title{font-family:var(--font-display);font-size:clamp(4.5rem,13vw,10rem);line-height:1;font-weight:700;margin-bottom:5rem;opacity:0;animation:fadeUp 1s .6s var(--transition) forwards}
+  .hero-title .l1{color:var(--white);display:block}
+  .hero-title .l2{color:var(--crimson);display:block;text-shadow:0 0 80px rgba(139,0,0,.7)}
+  .hero-subtitle{font-family:var(--font-display);font-size:clamp(1.1rem,2.2vw,1.5rem);color:var(--fog);font-style:italic;margin-bottom:3.5rem;line-height:1.6;opacity:0;animation:fadeUp 1s .9s var(--transition) forwards}
+  .hero-actions{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp 1s 1.2s var(--transition) forwards}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+  /* scroll indicator */
+  .hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1.2rem;opacity:0;animation:fadeUp 1s 2s var(--transition) forwards;cursor:pointer;z-index:20}
+  .scroll-mouse{width:38px;height:62px;border:2px solid rgba(200,132,26,.6);border-radius:19px;display:flex;justify-content:center;padding-top:10px;transition:all .4s;box-shadow:0 0 20px rgba(200,132,26,.1)}
+  .hero-scroll:hover .scroll-mouse{border-color:var(--gold);box-shadow:0 0 30px rgba(200,132,26,.3)}
+  .scroll-dot2{width:5px;height:10px;background:var(--gold);border-radius:3px;animation:sDot 2s ease-in-out infinite}
+  @keyframes sDot{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.3;transform:translateY(16px)}}
+  .scroll-lbl{font-family:var(--font-display);font-size:1rem;letter-spacing:.25em;color:var(--gold);white-space:nowrap;transition:all .3s;text-shadow:0 0 20px rgba(200,132,26,.4)}
+  .hero-scroll:hover .scroll-lbl{letter-spacing:.4em;color:var(--amber)}
+  .scroll-arrow{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:-4px}
+  .scroll-arrow span{display:block;width:12px;height:12px;border-bottom:2px solid var(--gold);border-left:2px solid var(--gold);transform:rotate(-45deg);animation:arrowBounce 2s ease-in-out infinite}
+  .scroll-arrow span:nth-child(2){animation-delay:.2s;opacity:.6}
+  .scroll-arrow span:nth-child(3){animation-delay:.4s;opacity:.3}
+  @keyframes arrowBounce{0%,100%{transform:rotate(-45deg) translateY(0);opacity:1}50%{transform:rotate(-45deg) translateY(5px);opacity:.5}}
+  /* marquee */
+  .marquee-bar{background:var(--crimson);padding:1.3rem 0;overflow:hidden;position:relative}
+  .marquee-inner{display:flex;width:max-content}
+  .marquee-track{display:flex;gap:3.5rem;white-space:nowrap;animation:mScroll 22s linear infinite;flex-shrink:0;padding-left:3.5rem}
+  .marquee-bar:hover .marquee-track{animation-play-state:paused}
+  @keyframes mScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+  .marquee-track span{font-family:var(--font-accent);font-size:1rem;letter-spacing:.25em;color:rgba(255,255,255,.95);text-transform:uppercase}
+  .marquee-track .sep{color:rgba(255,255,255,.4);font-size:.7rem}
+  /* tagline */
+  .tagline-s{padding:8rem 3rem;text-align:center;position:relative}
+  .tagline-s::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:80px;background:linear-gradient(to bottom,transparent,var(--crimson))}
+  .tw{font-family:var(--font-display);font-size:clamp(3rem,8vw,6.5rem);line-height:1.1;display:block;font-weight:700;opacity:0;transform:translateY(40px);transition:all 1s var(--transition)}
+  .tw.visible{opacity:1;transform:translateY(0)}
+  .tw.ghost{color:transparent;-webkit-text-stroke:1px rgba(200,132,26,.3)}
+  .tw.solid{color:var(--white)}
+  .tw.red{color:var(--crimson)}
+  .ts{font-size:1.1rem;color:var(--fog);max-width:600px;margin:2rem auto 0;line-height:1.8;opacity:0;transform:translateY(20px);transition:all 1s .3s var(--transition)}
+  .ts.visible{opacity:1;transform:translateY(0)}
+  /* ----------- CINEMATIC - FIXED ----------- */
+  .cin-outer{position:relative;height:500vh}
+  .cin-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .cin-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease;filter:brightness(.32) saturate(.55)}
+  .cin-bg.on{opacity:1}
+  .cin-vign{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at center,transparent 18%,rgba(5,3,5,.88) 90%)}
+  .cin-fade{position:absolute;bottom:0;left:0;right:0;height:220px;z-index:3;background:linear-gradient(to top,var(--black),transparent)}
+  .cin-slides{position:relative;z-index:10;text-align:center;max-width:660px;padding:2rem;width:100%}
+  .cin-s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}
+  .cin-s.on{opacity:1;transform:translateY(0)}
+  .cin-s h2{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.8rem);color:var(--white);margin-bottom:1rem;text-shadow:0 2px 40px rgba(0,0,0,.8)}
+  .cin-s p{color:var(--fog);font-size:1.05rem;max-width:500px;margin:0 auto;line-height:1.9}
+  .cin-dots{position:absolute;bottom:4.5rem;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:15}
+  .cdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);transition:all .4s;cursor:pointer}
+  .cdot.on{background:var(--crimson);transform:scale(1.35)}
+  .cin-num{position:absolute;bottom:4.5rem;left:3rem;z-index:15;font-family:var(--font-accent);font-size:.7rem;letter-spacing:.3em;color:rgba(200,132,26,.4)}
+  /* progress bar at bottom of cinematic */
+  .cin-progress{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(to right,var(--crimson),var(--gold));z-index:20;transition:width .5s ease;width:20%}
+  /* ----------- ATMOSPHERIC QUOTES - NEW ----------- */
+  .atm-s{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:6rem 3rem;background:var(--black)}
+  .atm-fog-svg{position:absolute;inset:0;pointer-events:none;z-index:1;width:100%;height:100%}
+  .atm-c{position:relative;z-index:5;text-align:center;max-width:820px}
+  .atm-lbl{font-family:var(--font-accent);font-size:.7rem;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;margin-bottom:3rem;display:block;opacity:0;transform:translateY(15px);transition:all .8s var(--transition)}
+  .atm-lbl.visible{opacity:1;transform:translateY(0)}
+  .qrot{position:relative;min-height:230px;width:100%}
+  .qi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:scale(.97);transition:opacity .9s ease,transform .9s ease;padding:0 1rem}
+  .qi.on{opacity:1;transform:scale(1)}
+  .qmark{font-family:var(--font-display);font-size:6rem;color:var(--crimson);line-height:.4;opacity:.4;margin-bottom:1.2rem}
+  .qtxt{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2rem);color:var(--white);line-height:1.7;font-style:italic;margin-bottom:.8rem}
+  .qsrc{font-family:var(--font-accent);font-size:.7rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+  .qdots{display:flex;gap:.7rem;justify-content:center;margin-top:2rem}
+  .atm-words{margin-top:5rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center}
+  .aw{font-family:var(--font-display);font-size:clamp(1rem,2.2vw,1.4rem);color:transparent;-webkit-text-stroke:1px rgba(200,132,26,.22);opacity:0;transform:translateY(20px);transition:all .6s var(--transition);cursor:default}
+  .aw.visible{opacity:1;transform:translateY(0)}
+  .aw:hover{-webkit-text-stroke:1px var(--gold);filter:drop-shadow(0 0 8px rgba(200,132,26,.3))}
+  .atm-line{display:block;margin:3rem auto}
+  /* ----------- BOOK SHOWCASE ----------- */
+  .bk-show{padding:6rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;max-width:1200px;margin:0 auto}
+  .bk-wrap{position:relative;display:flex;justify-content:center;perspective:1000px}
+  .bk-3d{position:relative;transform:rotateY(-8deg) rotateX(3deg);transition:transform .5s var(--transition);filter:drop-shadow(-30px 40px 80px rgba(139,0,0,.5))}
+  .bk-3d:hover{transform:rotateY(0) rotateX(0)}
+  .bk-3d img{width:100%;max-width:320px;display:block;border-radius:2px}
+  .bk-glow{position:absolute;inset:-20%;background:radial-gradient(ellipse at center,rgba(139,0,0,.3),transparent 70%);pointer-events:none;animation:gPulse 4s ease-in-out infinite}
+  .bk-info{padding-right:2rem}
+  .bk-badge{display:inline-block;font-family:var(--font-accent);font-size:.7rem;letter-spacing:.3em;color:var(--gold);border:1px solid rgba(200,132,26,.4);padding:.3rem 1rem;margin-bottom:1.5rem;text-transform:uppercase}
+  .bk-title{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);color:var(--white);line-height:1.1;margin-bottom:.5rem}
+  .bk-auth{font-size:1.1rem;color:var(--gold);margin-bottom:1.5rem;font-weight:600}
+  .bk-desc{color:var(--fog);font-size:1rem;line-height:1.9;margin-bottom:2rem}
+  .bk-meta{display:flex;gap:2rem;margin-bottom:2.5rem}
+  .bml{font-size:.7rem;color:rgba(184,196,204,.5);text-transform:uppercase;letter-spacing:.15em}
+  .bmv{font-size:.9rem;color:var(--parchment);font-weight:600}
+  .bk-acts{display:flex;gap:1rem;flex-wrap:wrap}
+  /* ----------- FEATURES ----------- */
+  .feat-s{padding:6rem 3rem;background:linear-gradient(to bottom,var(--dark),var(--dark-red),var(--dark));text-align:center}
+  .feat-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;max-width:1100px;margin:0 auto}
+  .fc{background:rgba(255,255,255,.03);border:1px solid rgba(139,0,0,.2);padding:2.5rem 2rem;text-align:center;position:relative;overflow:hidden;transition:all .4s var(--transition);opacity:0;transform:translateY(30px)}
+  .fc.visible{opacity:1;transform:translateY(0)}
+  .fc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,0,0,.1),transparent);opacity:0;transition:opacity .3s}
+  .fc:hover::before{opacity:1}
+  .fc:hover{border-color:rgba(139,0,0,.5)}
+  .fi{font-size:2.5rem;margin-bottom:1.2rem;display:block;filter:drop-shadow(0 0 10px rgba(139,0,0,.5))}
+  .ft{font-family:var(--font-display);font-size:1.3rem;color:var(--white);margin-bottom:.7rem}
+  .fd{color:var(--fog);font-size:.9rem;line-height:1.7}
+  /* ----------- SLIDER FIXED ----------- */
+  .sl-s{padding:4rem 0;overflow:hidden;position:relative}
+  .sl-s::before,.sl-s::after{content:'';position:absolute;top:0;bottom:0;width:200px;z-index:2;pointer-events:none}
+  .sl-s::before{right:0;background:linear-gradient(to left,var(--black),transparent)}
+  .sl-s::after{left:0;background:linear-gradient(to right,var(--black),transparent)}
+  .sl-title{text-align:center;font-family:var(--font-display);font-size:2rem;color:var(--white);margin-bottom:3rem;padding:0 3rem}
+  .sl-viewport{overflow:hidden;width:100%}
+  .sl-track{display:flex;gap:1.5rem;width:max-content;animation:slInfinite 32s linear infinite}
+  .sl-track:hover{animation-play-state:paused}
+  @keyframes slInfinite{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .si{width:350px;height:230px;flex-shrink:0;overflow:hidden;position:relative;border:1px solid rgba(139,0,0,.2);cursor:pointer}
+  .si img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.65);transition:all .5s var(--transition)}
+  .si:hover img{filter:brightness(.8) saturate(1);transform:scale(1.05)}
+  .si-cap{position:absolute;bottom:0;left:0;right:0;padding:1rem;background:linear-gradient(to top,rgba(5,3,5,.9),transparent);font-size:.85rem;color:var(--fog);opacity:0;transition:opacity .3s}
+  .si:hover .si-cap{opacity:1}
+  /* ----------- QUOTE PARALLAX ----------- */
+  .qp-s{padding:8rem 3rem;text-align:center;position:relative;background-image:url('images/ritual-room.png');background-size:cover;background-position:center;background-attachment:fixed}
+  .qp-s::before{content:'';position:absolute;inset:0;background:rgba(5,3,5,.87)}
+  .qp-c{position:relative;z-index:2;max-width:800px;margin:0 auto}
+  /* ----------- CLUES ----------- */
+  .cl-s{padding:7rem 3rem;max-width:1100px;margin:0 auto}
+  .cl-g{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .cli{display:flex;gap:1.5rem;opacity:0;transform:translateX(30px);transition:all .8s var(--transition)}
+  .cli.fl{transform:translateX(-30px)}
+  .cli.visible{opacity:1;transform:translateX(0)}
+  .cln{font-family:var(--font-accent);font-size:3rem;color:rgba(139,0,0,.3);line-height:1;min-width:60px}
+  /* ----------- AUTHOR ----------- */
+  .auth-s{padding:7rem 3rem;background:var(--dark);position:relative;overflow:hidden}
+  .auth-s::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--crimson),transparent)}
+  .auth-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:center}
+  /* Feminine gothic photo frame */
+  .auth-frame{position:relative;display:inline-block;padding:0}
+  .auth-photo-wrap{position:relative;display:inline-block}
+  .auth-photo{width:100%;max-width:300px;display:block;object-fit:cover;object-position:center top;aspect-ratio:3/4;filter:contrast(1.05) brightness(.9) saturate(.95)}
+  /* SVG frame overlay */
+  .auth-frame-svg{position:absolute;inset:-18px;pointer-events:none;width:calc(100% + 36px);height:calc(100% + 36px)}
+  /* corner roses */
+  .auth-frame-corner{position:absolute;width:44px;height:44px;opacity:.75}
+  .auth-frame-corner.tl{top:-6px;right:-6px;transform:rotate(0)}
+  .auth-frame-corner.tr{top:-6px;left:-6px;transform:rotate(90deg)}
+  .auth-frame-corner.bl{bottom:-6px;right:-6px;transform:rotate(-90deg)}
+  .auth-frame-corner.br{bottom:-6px;left:-6px;transform:rotate(180deg)}
+  .auth-glow{position:absolute;inset:-30px;background:radial-gradient(ellipse at center,rgba(200,132,26,.08),transparent 70%);pointer-events:none;animation:gPulse 5s ease-in-out infinite}
+  /* ----------- BUY ----------- */
+  .buy-s{padding:8rem 3rem;text-align:center;position:relative;overflow:hidden}
+  .buy-s::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(139,0,0,.15),transparent 70%)}
+  .buy-c{position:relative;z-index:2}
+  /* ----------- KHALID HASSAN SIGNATURE - CINEMATIC ----------- */
+  .sig-wrap{position:relative;padding:7rem 3rem;background:var(--black);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:300px}
+  #sigCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .sig-ghost{position:absolute;font-family:var(--font-accent);font-size:clamp(4rem,12vw,10rem);font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(139,0,0,.07);letter-spacing:.1em;white-space:nowrap;animation:sigF 9s ease-in-out infinite;pointer-events:none;user-select:none}
+  @keyframes sigF{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(.5deg)}}
+  .sig-c{position:relative;z-index:2;text-align:center}
+  .sig-hr{width:80px;height:1px;background:linear-gradient(to right,transparent,var(--crimson),transparent);margin:0 auto 2rem}
+  .sig-tiny{font-family:var(--font-accent);font-size:.6rem;letter-spacing:.55em;color:rgba(200,132,26,.45);text-transform:uppercase;margin-bottom:1rem;animation:sigPulse 3s ease-in-out infinite}
+  @keyframes sigPulse{0%,100%{opacity:.45}50%{opacity:.8}}
+  .sig-name{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);color:var(--white);display:inline-block;position:relative;cursor:default;letter-spacing:.05em}
+  .sig-name span{color:var(--crimson);text-shadow:0 0 40px rgba(139,0,0,.6)}
+  .sig-name::after{content:'';position:absolute;bottom:-6px;left:0;right:0;height:1px;background:linear-gradient(to right,var(--crimson),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--transition)}
+  .sig-name:hover::after{transform:scaleX(1)}
+  .sig-sub{font-size:.75rem;color:rgba(184,196,204,.35);letter-spacing:.25em;margin-top:1rem;font-family:var(--font-accent);text-transform:uppercase}
+  .sig-dots2{display:flex;gap:.6rem;justify-content:center;margin-top:1.5rem}
+  .sd{width:5px;height:5px;background:var(--crimson);border-radius:50%;animation:sdAnim 1.5s ease-in-out infinite}
+  .sd:nth-child(2){animation-delay:.2s;background:var(--gold)}
+  .sd:nth-child(3){animation-delay:.4s}
+  @keyframes sdAnim{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.8);opacity:1}}
+  /* ----------- FOOTER ----------- */
+  .ft-wrap{background:#020102;border-top:1px solid rgba(139,0,0,.2);padding:4rem 3rem 2rem}
+  .ft-in{max-width:1100px;margin:0 auto}
+  .ft-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+  .ft-brand h3{font-family:var(--font-display);font-size:1.8rem;color:var(--white);margin-bottom:.5rem}
+  .ft-brand p{color:var(--fog);font-size:.9rem;line-height:1.7;opacity:.7}
+  .ft-links h4{font-size:.8rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem}
+  .ft-links ul{list-style:none}
+  .ft-links li{margin-bottom:.7rem}
+  .ft-links a{color:var(--fog);text-decoration:none;font-size:.9rem;opacity:.7;transition:all .2s}
+  .ft-links a:hover{color:var(--parchment);opacity:1}
+  .ft-bot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.05);padding-top:2rem;flex-wrap:wrap;gap:1rem}
+  .ft-copy{color:var(--fog);font-size:.8rem;opacity:.5}
+  /* ----------- SHARED ----------- */
+  .section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);color:var(--white);margin-bottom:.5rem}
+  .section-sub{color:var(--fog);font-size:1rem;margin-bottom:4rem}
+  .quote-mark{font-family:var(--font-display);font-size:8rem;color:var(--crimson);line-height:.5;opacity:.5;margin-bottom:1rem}
+  .quote-text{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.2rem);color:var(--white);line-height:1.6;font-style:italic;margin-bottom:1.5rem}
+  .quote-source{color:var(--gold);font-size:.9rem;letter-spacing:.1em}
+  .clue-title{font-family:var(--font-display);font-size:1.4rem;color:var(--white);margin-bottom:.8rem}
+  .clue-text{color:var(--fog);line-height:1.8;font-size:.95rem}
+  .author-label{font-family:var(--font-accent);font-size:.7rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;display:block}
+  .author-name-big{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);color:var(--white);margin-bottom:.5rem}
+  .author-role{color:var(--crimson);font-size:.95rem;margin-bottom:2rem;font-weight:600}
+  .author-bio{color:var(--fog);line-height:1.9;font-size:1rem;margin-bottom:2rem}
+  .author-stats{display:flex;gap:2.5rem}
+  .stat-number{font-family:var(--font-accent);font-size:2rem;color:var(--gold);display:block}
+  .stat-label{font-size:.75rem;color:var(--fog);opacity:.7}
+  .buy-eyebrow{font-family:var(--font-accent);font-size:.75rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;display:block}
+  .buy-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5rem);color:var(--white);margin-bottom:.5rem;line-height:1.1}
+  .buy-subtitle{color:var(--fog);font-size:1.1rem;margin-bottom:3rem}
+  .buy-buttons{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+  .buy-btn{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-decoration:none;padding:1.2rem 2.5rem;border:1px solid rgba(200,132,26,.3);color:var(--parchment);transition:all .3s var(--transition);min-width:200px}
+  .buy-btn:hover{border-color:var(--gold);background:rgba(200,132,26,.08)}
+  .buy-btn-label{font-size:.7rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+  .buy-btn-name{font-weight:700;font-size:1rem}
+  .buy-btn-sub{font-size:.75rem;color:var(--fog);opacity:.7}
+  .divider{height:1px;background:linear-gradient(to right,transparent,rgba(139,0,0,.4),transparent);margin:0 3rem}
+  .reveal{opacity:0;transform:translateY(30px);transition:all .8s var(--transition)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  @media(max-width:768px){
+    .bk-show,.auth-in{grid-template-columns:1fr;gap:3rem;text-align:center}
+    .bk-info,.bk-acts,.bk-meta{padding-right:0}
+    .bk-acts,.bk-meta{justify-content:center}
+    .cl-g{grid-template-columns:1fr;gap:2rem}
+    .auth-photo{max-width:220px;margin:0 auto}
+    .ft-top{grid-template-columns:1fr;gap:2.5rem}
+    .ft-bot{flex-direction:column;text-align:center}
+    .hero-actions{flex-direction:column;align-items:center}
+  }
+  </style>
+</head>
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu">
+  <button class="close-menu">✕</button>
+  <ul class="mobile-menu-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="story.html">عالم الرواية</a></li>
+    <li><a href="teaser.html">مقتطفات</a></li>
+    <li><a href="author.html">الكاتبة</a></li>
+    <li><a href="buy.html">اشتري الكتاب</a></li>
+  </ul>
+</nav>
+
+<!-- Nav -->
+<header class="nav">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L4 8V20L14 26L24 20V8L14 2Z" stroke="#c8841a" stroke-width="1.2"/><path d="M14 8L8 11.5V17.5L14 21L20 17.5V11.5L14 8Z" fill="rgba(139,0,0,.4)" stroke="#8b0000" stroke-width=".8"/><circle cx="14" cy="14" r="2" fill="#c8841a"/></svg>
+    في قلب الجحيم
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="story.html">عالم الرواية</a></li>
+    <li><a href="teaser.html">مقتطفات</a></li>
+    <li><a href="author.html">الكاتبة</a></li>
+    <li><a href="buy.html" class="nav-cta">اشتري الآن</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-fog"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">رواية تحقيق جنائي · دار ملاذ · معرض القاهرة ٢٠٢٦</div>
+    <h1 class="hero-title">
+      <span class="l1">في قلب</span>
+      <span class="l2">الجحيم</span>
+    </h1>
+    <p class="hero-subtitle">حين يرفض الجميع الحقيقة.. تجرؤ واحدة على دخولها</p>
+    <div class="hero-actions">
+      <a href="story.html" class="btn-primary"><span>🕯 اكتشف العالم</span></a>
+      <a href="teaser.html" class="btn-secondary">📖 اقرأ مقتطفات</a>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="window.scrollBy({top:window.innerHeight,behavior:'smooth'})">
+    <div class="scroll-mouse"><div class="scroll-dot2"></div></div>
+    <span class="scroll-lbl">مرّر للأسفل</span>
+    <div class="scroll-arrow">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <div class="marquee-track">
+      <span>غموض</span><span class="sep"> ◆ </span><span>تحقيق جنائي</span><span class="sep"> ◆ </span><span>جريمة</span><span class="sep"> ◆ </span><span>لعنة قديمة</span><span class="sep"> ◆ </span><span>قرية مجهولة</span><span class="sep"> ◆ </span><span>أدلة خفية</span><span class="sep"> ◆ </span><span>تشويق نفسي</span><span class="sep"> ◆ </span><span>حنين سعد حايس</span><span class="sep"> ◆ </span><span>طب شرعي</span><span class="sep"> ◆ </span><span>غموض</span><span class="sep"> ◆ </span><span>تحقيق جنائي</span><span class="sep"> ◆ </span><span>جريمة</span><span class="sep"> ◆ </span><span>لعنة قديمة</span><span class="sep"> ◆ </span><span>قرية مجهولة</span><span class="sep"> ◆ </span><span>أدلة خفية</span><span class="sep"> ◆ </span><span>تشويق نفسي</span><span class="sep"> ◆ </span><span>حنين سعد حايس</span><span class="sep"> ◆ </span><span>طب شرعي</span><span class="sep"> ◆ </span><span>غموض</span><span class="sep"> ◆ </span><span>تحقيق جنائي</span><span class="sep"> ◆ </span><span>جريمة</span><span class="sep"> ◆ </span><span>لعنة قديمة</span><span class="sep"> ◆ </span><span>قرية مجهولة</span><span class="sep"> ◆ </span><span>أدلة خفية</span><span class="sep"> ◆ </span><span>تشويق نفسي</span><span class="sep"> ◆ </span><span>حنين سعد حايس</span><span class="sep"> ◆ </span><span>طب شرعي</span><span class="sep"> ◆ </span>
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      <span>غموض</span><span class="sep"> ◆ </span><span>تحقيق جنائي</span><span class="sep"> ◆ </span><span>جريمة</span><span class="sep"> ◆ </span><span>لعنة قديمة</span><span class="sep"> ◆ </span><span>قرية مجهولة</span><span class="sep"> ◆ </span><span>أدلة خفية</span><span class="sep"> ◆ </span><span>تشويق نفسي</span><span class="sep"> ◆ </span><span>حنين سعد حايس</span><span class="sep"> ◆ </span><span>طب شرعي</span><span class="sep"> ◆ </span><span>غموض</span><span class="sep"> ◆ </span><span>تحقيق جنائي</span><span class="sep"> ◆ </span><span>جريمة</span><span class="sep"> ◆ </span><span>لعنة قديمة</span><span class="sep"> ◆ </span><span>قرية مجهولة</span><span class="sep"> ◆ </span><span>أدلة خفية</span><span class="sep"> ◆ </span><span>تشويق نفسي</span><span class="sep"> ◆ </span><span>حنين سعد حايس</span><span class="sep"> ◆ </span><span>طب شرعي</span><span class="sep"> ◆ </span><span>غموض</span><span class="sep"> ◆ </span><span>تحقيق جنائي</span><span class="sep"> ◆ </span><span>جريمة</span><span class="sep"> ◆ </span><span>لعنة قديمة</span><span class="sep"> ◆ </span><span>قرية مجهولة</span><span class="sep"> ◆ </span><span>أدلة خفية</span><span class="sep"> ◆ </span><span>تشويق نفسي</span><span class="sep"> ◆ </span><span>حنين سعد حايس</span><span class="sep"> ◆ </span><span>طب شرعي</span><span class="sep"> ◆ </span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TAGLINE ─── -->
+<section class="tagline-s">
+  <span class="tw ghost reveal">لا جريمة</span>
+  <span class="tw solid reveal" data-delay=".15">بلا أثر.</span>
+  <span class="tw red reveal" data-delay=".3">لا لعنة</span>
+  <span class="tw ghost reveal" data-delay=".45">بلا كاشف.</span>
+  <p class="ts reveal" data-delay=".6">في قرية تكتنفها الشائعات وتسيطر عليها الخرافة، حيث الجميع يخشى الحقيقة، تظهر محققة تقرر أن تذهب إلى قلب الجحيم.</p>
+</section>
+
+<!-- ─── CINEMATIC SCROLL – FIXED ─── -->
+<section class="cin-outer" id="cinOuter">
+  <div class="cin-stick">
+    <div class="cin-bg on" style="background-image:url('images/medieval-village.png')"></div>
+    <div class="cin-bg" style="background-image:url('images/well-forest.png')"></div>
+    <div class="cin-bg" style="background-image:url('images/foggy-village.png')"></div>
+    <div class="cin-bg" style="background-image:url('images/dark-house.jpg')"></div>
+    <div class="cin-bg" style="background-image:url('images/cemetery.jpg')"></div>
+    <div class="cin-vign"></div>
+    <div class="cin-fade"></div>
+    <div class="cin-slides">
+      <div class="cin-s on"><h2>قرية في ظلام دامس</h2><p>قرية مجهولة. أسوار من الصمت. جرائم لا تجد من يجرؤ على كشفها.</p></div>
+      <div class="cin-s"><h2>البئر الأعمق من الأسرار</h2><p>كل بئر يخفي سراً. كل حجر يشهد على جريمة لم تُكتشف بعد.</p></div>
+      <div class="cin-s"><h2>الضباب يغطي الحقيقة</h2><p>حين يحتمي الكذب بالضباب، تصبح الرؤية جريمة بحد ذاتها.</p></div>
+      <div class="cin-s"><h2>البيت الذي يبتلع أسراره</h2><p>بيوت تُقفل على أصحابها. أبواب تعرف ما لا يُباح. وجدران تسمع كل شيء.</p></div>
+      <div class="cin-s"><h2>حيث يرقد الموتى والأسرار</h2><p>المقبرة ليست نهاية القصة. أحياناً هي الفصل الأول في التحقيق.</p></div>
+    </div>
+    <div class="cin-dots">
+      <div class="cdot on"></div><div class="cdot"></div><div class="cdot"></div><div class="cdot"></div><div class="cdot"></div>
+    </div>
+    <div class="cin-num" id="cinNum">01 / 05</div>
+    <div class="cin-progress" id="cinProgress"></div>
+  </div>
+</section>
+
+<!-- ─── ATMOSPHERIC QUOTES (fills empty black area) ─── -->
+<section class="atm-s">
+  <svg class="atm-fog-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="fb"><feGaussianBlur stdDeviation="18"/></filter>
+      <radialGradient id="fg1" cx="30%" cy="60%"><stop offset="0%" stop-color="#8b0000" stop-opacity=".12"/><stop offset="100%" stop-color="#050305" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fg2" cx="72%" cy="35%"><stop offset="0%" stop-color="#c8841a" stop-opacity=".07"/><stop offset="100%" stop-color="#050305" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="430" cy="550" rx="520" ry="200" fill="url(#fg1)" filter="url(#fb)"><animate attributeName="cx" values="430;510;430" dur="14s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;1;.7" dur="9s" repeatCount="indefinite"/></ellipse>
+    <ellipse cx="1010" cy="310" rx="420" ry="160" fill="url(#fg2)" filter="url(#fb)"><animate attributeName="cx" values="1010;940;1010" dur="11s" repeatCount="indefinite"/></ellipse>
+    <!-- SVG decorative pentagram faint -->
+    <g transform="translate(720,450)" opacity=".035" stroke="#c8841a" fill="none" stroke-width=".8"><circle r="130"/><polygon points="0,-130 123,39 -76,104 -76,-104 123,-39"/></g>
+    <!-- horizontal whisper lines -->
+    <path d="M0 450 Q360 430 720 450 T1440 450" stroke="rgba(139,0,0,.05)" stroke-width="1" fill="none"/>
+    <path d="M0 460 Q360 445 720 460 T1440 460" stroke="rgba(200,132,26,.04)" stroke-width="1" fill="none"/>
+  </svg>
+
+  <div class="atm-c">
+    <span class="atm-lbl reveal">اقتباسات من روح الرواية</span>
+    <div class="qrot" id="qRot">
+      <div class="qi on"><div class="qmark">"</div><p class="qtxt">الخرافة ليست إلا رداءً يرتديه الجاني<br>ليُرعب الشهود ويُموّه الجريمة.</p><span class="qsrc">في قلب الجحيم</span></div>
+      <div class="qi"><div class="qmark">"</div><p class="qtxt">حين يصمت الجميع عن الحقيقة،<br>يصبح صوت المحققة أشد من أي سلاح.</p><span class="qsrc">في قلب الجحيم</span></div>
+      <div class="qi"><div class="qmark">"</div><p class="qtxt">كل بئر له قاع.<br>وكل سر له يوم يطفو على السطح.</p><span class="qsrc">في قلب الجحيم</span></div>
+      <div class="qi"><div class="qmark">"</div><p class="qtxt">القرية تبدو هادئة من الخارج.<br>لكن الهدوء أحياناً هو أشد أنواع الصراخ.</p><span class="qsrc">في قلب الجحيم</span></div>
+      <div class="qi"><div class="qmark">"</div><p class="qtxt">الخوف لا يصنع اللعنات،<br>لكنه يصنع المجرمين الذين يختبئون خلفها.</p><span class="qsrc">في قلب الجحيم</span></div>
+    </div>
+    <div class="qdots" id="qDots"><div class="cdot on"></div><div class="cdot"></div><div class="cdot"></div><div class="cdot"></div><div class="cdot"></div></div>
+
+    <svg class="atm-line" width="300" height="20" viewBox="0 0 300 20" fill="none">
+      <line x1="0" y1="10" x2="118" y2="10" stroke="rgba(139,0,0,.3)" stroke-width=".8"/>
+      <path d="M138 4 L150 10 L162 4 L150 16Z" fill="rgba(200,132,26,.4)"/>
+      <line x1="182" y1="10" x2="300" y2="10" stroke="rgba(139,0,0,.3)" stroke-width=".8"/>
+    </svg>
+
+    <div class="atm-words">
+      <span class="aw reveal" data-delay=".0">جريمة</span><span class="aw reveal" data-delay=".08">لعنة</span><span class="aw reveal" data-delay=".16">ضباب</span><span class="aw reveal" data-delay=".24">أدلة</span><span class="aw reveal" data-delay=".32">خوف</span><span class="aw reveal" data-delay=".4">صمت</span><span class="aw reveal" data-delay=".48">تحقيق</span><span class="aw reveal" data-delay=".56">حقيقة</span><span class="aw reveal" data-delay=".64">ظلام</span><span class="aw reveal" data-delay=".72">دم</span><span class="aw reveal" data-delay=".8">سر</span><span class="aw reveal" data-delay=".88">موت</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOOK SHOWCASE ─── -->
+<section class="bk-show" id="book">
+  <div class="bk-wrap">
+    <div class="bk-3d">
+      <div class="bk-glow"></div>
+      <img src="images/cover.jpeg" alt="غلاف رواية في قلب الجحيم"/>
+    </div>
+  </div>
+  <div class="bk-info">
+    <span class="bk-badge">رواية · تحقيق جنائي · تشويق نفسي</span>
+    <h2 class="bk-title">في قلب<br/><span style="color:var(--crimson)">الجحيم</span></h2>
+    <p class="bk-auth">بقلم حنين سعد حايس</p>
+    <p class="bk-desc">في قرية تتوالى فيها الجرائم في ظروف لا تُفهم، وحين يرفض الجميع الاقتراب من القضية، تجرؤ محققة على دخول القرية وحدها، مسلحةً بعقلها وإصرارها على الكشف. رواية تُسائل الخرافة وتكشف كيف يُوظَّف الخوف لإخفاء الجريمة.</p>
+    <div class="bk-meta">
+      <div><span class="bml">النوع</span><span class="bmv">تحقيق جنائي</span></div>
+      <div><span class="bml">الناشر</span><span class="bmv">دار ملاذ</span></div>
+      <div><span class="bml">السنة</span><span class="bmv">٢٠٢٦</span></div>
+    </div>
+    <div class="bk-acts">
+      <a href="buy.html" class="btn-primary"><span>🛒 اشتري الآن</span></a>
+      <a href="teaser.html" class="btn-secondary">اقرأ مقتطفات</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── FEATURES ─── -->
+<section class="feat-s">
+  <div class="reveal"><h2 class="section-title">ما يميّز هذه الرواية</h2><p class="section-sub">تجربة أدبية تجمع الغموض والعلم والإنسانية</p></div>
+  <div class="feat-g">
+    <div class="fc"><span class="fi">🔍</span><h3 class="ft">تحقيق جنائي حقيقي</h3><p class="fd">أدلة ومنطق علمي دقيق مستوحى من الطب الشرعي وعلم الجريمة.</p></div>
+    <div class="fc"><span class="fi">🌫️</span><h3 class="ft">غموض نفسي مقبض</h3><p class="fd">كل صفحة تزيدك تعلقاً وتشوقاً لمعرفة ما يختبئ وراء اللعنة.</p></div>
+    <div class="fc"><span class="fi">🕯️</span><h3 class="ft">أجواء درامية آسرة</h3><p class="fd">قرية غامضة، ضباب دائم، وشخصيات تحمل أسراراً أعمق من آبارها.</p></div>
+    <div class="fc"><span class="fi">⚖️</span><h3 class="ft">مواجهة الخرافة بالعقل</h3><p class="fd">الخوف أداة في يد الجاني، والعقل سلاح المحققة.</p></div>
+    <div class="fc"><span class="fi">✍️</span><h3 class="ft">صوت شاب أصيل</h3><p class="fd">حنين تكتب بعمق وجرأة تتجاوزان سنها بمراحل.</p></div>
+    <div class="fc"><span class="fi">📚</span><h3 class="ft">معرض القاهرة ٢٠٢٦</h3><p class="fd">طُرحت رسمياً وحققت حضوراً لافتاً في أكبر معارض الكتاب.</p></div>
+  </div>
+</section>
+
+<!-- ─── SLIDER – CSS infinite seamless ─── -->
+<section class="sl-s">
+  <h2 class="sl-title reveal">عالم الرواية بالصور</h2>
+  <div class="sl-viewport">
+    <div class="sl-track" id="slTrack">
+      <div class="si"><img src="images/dark-village.jpg" alt=""/><div class="si-cap">القرية المجهولة</div></div>
+      <div class="si"><img src="images/candle-hand.jpg" alt=""/><div class="si-cap">شعلة لا تخبو</div></div>
+      <div class="si"><img src="images/well-rope.jpg" alt=""/><div class="si-cap">في أعماق البئر</div></div>
+      <div class="si"><img src="images/gnarled-tree.png" alt=""/><div class="si-cap">حيث تُدفن الأسرار</div></div>
+      <div class="si"><img src="images/carved-symbol.png" alt=""/><div class="si-cap">رموز وعلامات</div></div>
+      <div class="si"><img src="images/abandoned-room.png" alt=""/><div class="si-cap">الغرفة المغلقة</div></div>
+      <div class="si"><img src="images/old-door.jpg" alt=""/><div class="si-cap">أبواب الأسرار</div></div>
+      <div class="si"><img src="images/figure-forest.png" alt=""/><div class="si-cap">وجه في الظلام</div></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="si" aria-hidden="true"><img src="images/dark-village.jpg" alt=""/><div class="si-cap">القرية المجهولة</div></div>
+      <div class="si" aria-hidden="true"><img src="images/candle-hand.jpg" alt=""/><div class="si-cap">شعلة لا تخبو</div></div>
+      <div class="si" aria-hidden="true"><img src="images/well-rope.jpg" alt=""/><div class="si-cap">في أعماق البئر</div></div>
+      <div class="si" aria-hidden="true"><img src="images/gnarled-tree.png" alt=""/><div class="si-cap">حيث تُدفن الأسرار</div></div>
+      <div class="si" aria-hidden="true"><img src="images/carved-symbol.png" alt=""/><div class="si-cap">رموز وعلامات</div></div>
+      <div class="si" aria-hidden="true"><img src="images/abandoned-room.png" alt=""/><div class="si-cap">الغرفة المغلقة</div></div>
+      <div class="si" aria-hidden="true"><img src="images/old-door.jpg" alt=""/><div class="si-cap">أبواب الأسرار</div></div>
+      <div class="si" aria-hidden="true"><img src="images/figure-forest.png" alt=""/><div class="si-cap">وجه في الظلام</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── QUOTE PARALLAX ─── -->
+<section class="qp-s">
+  <div class="qp-c reveal">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">الخرافة ليست إلا رداءً يرتديه الجاني ليموه الجريمة ويُرعب الشهود. والمحققة الحقيقية لا تخشى إلا شيئاً واحداً: أن تغلق الملف قبل أن تعرف الحقيقة.</p>
+    <span class="quote-source">من روح الرواية · في قلب الجحيم</span>
+  </div>
+</section>
+
+<!-- ─── CLUES ─── -->
+<section class="cl-s">
+  <div style="text-align:center;margin-bottom:5rem" class="reveal"><h2 class="section-title">عناصر القضية</h2><p class="section-sub">أربعة عناصر تُشكّل قلب هذه الرواية المثيرة</p></div>
+  <div class="cl-g">
+    <div class="cli fl"><div style="font-family:var(--font-accent);font-size:3rem;color:rgba(139,0,0,.3);min-width:60px">٠١</div><div><h3 class="clue-title">القرية الملعونة</h3><p class="clue-text">قرية تتوالى فيها الجرائم الغامضة، وتنتشر الشائعات عن لعنة تجعل الجميع يهرب من الحقيقة.</p></div></div>
+    <div class="cli"><div style="font-family:var(--font-accent);font-size:3rem;color:rgba(139,0,0,.3);min-width:60px">٠٢</div><div><h3 class="clue-title">المحققة الجريئة</h3><p class="clue-text">حين ترفض كل الأطراف التحقيق، تُصر محققة واحدة على دخول القرية وكشف الحقيقة رغم كل التحذيرات.</p></div></div>
+    <div class="cli fl" data-delay=".2"><div style="font-family:var(--font-accent);font-size:3rem;color:rgba(139,0,0,.3);min-width:60px">٠٣</div><div><h3 class="clue-title">الأدلة الجنائية</h3><p class="clue-text">منهجية علمية دقيقة تحكم التحقيق. كل دليل يُفضي لآخر في سلسلة من الأحداث المتشابكة.</p></div></div>
+    <div class="cli" data-delay=".2"><div style="font-family:var(--font-accent);font-size:3rem;color:rgba(139,0,0,.3);min-width:60px">٠٤</div><div><h3 class="clue-title">الخرافة سلاح</h3><p class="clue-text">الرواية تكشف كيف يوظّف المجرمون الخرافة والخوف لإحكام قبضتهم وإبعاد التحقيق عن الحقيقة.</p></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── AUTHOR – real photo ─── -->
+<section class="auth-s">
+  <div class="auth-in">
+    <div class="reveal">
+      <div class="auth-frame">
+        <div class="auth-photo-wrap">
+          <div class="auth-glow"></div>
+          <img class="auth-photo" src="images/author-photo.jpeg" alt="حنين سعد حايس"/>
+          <!-- Feminine SVG corner ornaments -->
+          <svg class="auth-frame-corner tl" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 42 L2 8 Q2 2 8 2 L42 2" stroke="#c8841a" stroke-width="1" fill="none"/>
+            <circle cx="2" cy="42" r="2" fill="#8b0000"/>
+            <circle cx="42" cy="2" r="2" fill="#8b0000"/>
+            <path d="M12 2 Q7 7 2 12" stroke="rgba(200,132,26,.4)" stroke-width=".6" fill="none"/>
+            <circle cx="22" cy="22" r="3" fill="none" stroke="rgba(200,132,26,.25)" stroke-width=".8"/>
+            <path d="M22 19 L22.5 21.5 L25 22 L22.5 22.5 L22 25 L21.5 22.5 L19 22 L21.5 21.5Z" fill="rgba(200,132,26,.35)"/>
+          </svg>
+          <svg class="auth-frame-corner tr" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 42 L2 8 Q2 2 8 2 L42 2" stroke="#8b0000" stroke-width="1" fill="none"/>
+            <circle cx="2" cy="42" r="2" fill="#c8841a"/>
+            <circle cx="42" cy="2" r="2" fill="#c8841a"/>
+            <path d="M12 2 Q7 7 2 12" stroke="rgba(139,0,0,.4)" stroke-width=".6" fill="none"/>
+            <circle cx="22" cy="22" r="3" fill="none" stroke="rgba(139,0,0,.25)" stroke-width=".8"/>
+          </svg>
+          <svg class="auth-frame-corner bl" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 42 L2 8 Q2 2 8 2 L42 2" stroke="#8b0000" stroke-width="1" fill="none"/>
+            <circle cx="2" cy="42" r="2" fill="#c8841a"/>
+            <circle cx="42" cy="2" r="2" fill="#c8841a"/>
+          </svg>
+          <svg class="auth-frame-corner br" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 42 L2 8 Q2 2 8 2 L42 2" stroke="#c8841a" stroke-width="1" fill="none"/>
+            <circle cx="2" cy="42" r="2" fill="#8b0000"/>
+            <circle cx="42" cy="2" r="2" fill="#8b0000"/>
+            <path d="M22 19 L22.5 21.5 L25 22 L22.5 22.5 L22 25 L21.5 22.5 L19 22 L21.5 21.5Z" fill="rgba(200,132,26,.35)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" data-delay=".2">
+      <span class="author-label">الكاتبة</span>
+      <h2 class="author-name-big">حنين سعد حايس</h2>
+      <p class="author-role">كاتبة مصرية · صوت روائي جديد</p>
+      <p class="author-bio">كاتبة مصرية شابة (١٨ عاماً) أصدرت روايتها الأولى "في قلب الجحيم" وهي لا تزال في المرحلة الثانوية. شغفها بالطب الشرعي وعالم الأدلة بدأ مبكراً، فتحوّل إلى مشروع روائي نابض بروح التحقيق الحقيقي في قالب أدبي محكم.</p>
+      <div class="author-stats">
+        <div><span class="stat-number">١</span><span class="stat-label">رواية صادرة</span></div>
+        <div><span class="stat-number">١٨</span><span class="stat-label">عاماً فقط</span></div>
+        <div><span class="stat-number">٢٠٢٦</span><span class="stat-label">معرض القاهرة</span></div>
+      </div>
+      <br/>
+      <a href="author.html" class="btn-secondary">اعرف أكثر عن الكاتبة</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BUY ─── -->
+<section class="buy-s">
+  <div class="buy-c">
+    <span class="buy-eyebrow">متاح الآن للشراء</span>
+    <h2 class="buy-title reveal">هل أنت مستعد<br/><span style="color:var(--crimson)">للدخول؟</span></h2>
+    <p class="buy-subtitle reveal" data-delay=".2">احصل على نسختك الآن من أحد المنافذ الرسمية</p>
+    <div class="buy-buttons reveal" data-delay=".3">
+      <a href="https://bookbuzz.store/en/products/%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%AC%D8%AD%D9%8A%D9%85-%D8%AD%D9%86%D9%8A%D9%86-%D8%B3%D8%B9%D8%AF-%D8%AD%D8%A7%D9%8A%D8%B3-%D9%85%D9%84%D8%A7%D8%B0-%D9%84%D9%84%D9%86%D8%B4%D8%B1-%D9%88-%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-bookbuzz-store" target="_blank" class="buy-btn"><span class="buy-btn-label">منفذ أول</span><span class="buy-btn-name">Book Buzz</span><span class="buy-btn-sub">bookbuzz.store</span></a>
+      <a href="https://egbookfair.com" target="_blank" class="buy-btn"><span class="buy-btn-label">منفذ ثاني</span><span class="buy-btn-name">معرض الكتاب</span><span class="buy-btn-sub">egbookfair.com</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── KHALID HASSAN SIGNATURE - CINEMATIC ─── -->
+<div class="sig-wrap" id="sigWrap">
+  <canvas id="sigCanvas"></canvas>
+  <div class="sig-ghost">KHALID HASSAN</div>
+  <div class="sig-c">
+    <div class="sig-hr"></div>
+    <p class="sig-tiny">crafted with obsession by</p>
+    <h3 class="sig-name">Khalid <span>Hassan</span></h3>
+    <p class="sig-sub">Web Design & Creative Development · ٢٠٢٦</p>
+    <div class="sig-dots2"><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer class="ft-wrap">
+  <div class="ft-in">
+    <div class="ft-top">
+      <div class="ft-brand"><h3>في قلب الجحيم</h3><p>رواية تحقيق جنائي للكاتبة المصرية الشابة حنين سعد حايس. صادرة عن دار ملاذ للنشر والتوزيع.</p></div>
+      <div class="ft-links"><h4>الصفحات</h4><ul><li><a href="index.html">الرئيسية</a></li><li><a href="story.html">عالم الرواية</a></li><li><a href="teaser.html">مقتطفات</a></li><li><a href="author.html">الكاتبة</a></li><li><a href="buy.html">اشتري الكتاب</a></li></ul></div>
+      <div class="ft-links"><h4>روابط الشراء</h4><ul><li><a href="https://bookbuzz.store/en/products/%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%AC%D8%AD%D9%8A%D9%85-%D8%AD%D9%86%D9%8A%D9%86-%D8%B3%D8%B9%D8%AF-%D8%AD%D8%A7%D9%8A%D8%B3-%D9%85%D9%84%D8%A7%D8%B0-%D9%84%D9%84%D9%86%D8%B4%D8%B1-%D9%88-%D8%A7%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-bookbuzz-store" target="_blank">Book Buzz Store</a></li><li><a href="https://egbookfair.com" target="_blank">معرض الكتاب المصري</a></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <span class="ft-copy">© ٢٠٢٦ في قلب الجحيم · جميع الحقوق محفوظة لحنين سعد حايس</span>
+      <span class="ft-copy">Design by <strong style="color:var(--gold)">Khalid Hassan</strong></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// ══════════════════════════════════════════════════════════════
+//  في قلب الجحيم — Advanced Interactions
+//  Design & Dev: Khalid Hassan
+// ══════════════════════════════════════════════════════════════
+
+// ── CINEMATIC: scroll-driven + auto-rotate hybrid ──
+(function(){
+  const outer = document.getElementById('cinOuter');
+  if(!outer) return;
+  const bgs    = outer.querySelectorAll('.cin-bg');
+  const slides = outer.querySelectorAll('.cin-s');
+  const dots   = outer.querySelectorAll('.cdot');
+  const numEl  = document.getElementById('cinNum');
+  const progressEl = document.getElementById('cinProgress');
+  const total  = bgs.length;
+  let cur = 0, autoTimer = null, lastScrollIdx = -1;
+
+  function go(i){
+    i = Math.max(0, Math.min(i, total - 1));
+    if(i === cur) return;
+    bgs[cur].classList.remove('on'); slides[cur].classList.remove('on'); dots[cur].classList.remove('on');
+    cur = i;
+    bgs[cur].classList.add('on'); slides[cur].classList.add('on'); dots[cur].classList.add('on');
+    if(numEl) numEl.textContent = String(cur+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+    if(progressEl) progressEl.style.width = ((cur+1)/total*100)+'%';
+  }
+
+  window.addEventListener('scroll', () => {
+    const r = outer.getBoundingClientRect();
+    const scrolled = -r.top;
+    if(scrolled < 0 || scrolled > outer.offsetHeight) return;
+    const prog = scrolled / (outer.offsetHeight - window.innerHeight);
+    const idx = Math.min(Math.floor(prog * total), total - 1);
+    if(idx !== lastScrollIdx){ lastScrollIdx = idx; go(idx); }
+  }, {passive:true});
+
+  function startAuto(){
+    if(autoTimer) return;
+    autoTimer = setInterval(()=>{
+      const r = outer.getBoundingClientRect();
+      const inView = r.top < window.innerHeight && r.bottom > 0;
+      const scrollDriven = r.top < 0 && r.bottom > window.innerHeight;
+      if(inView && !scrollDriven) go((cur+1)%total);
+    }, 3200);
+  }
+  function stopAuto(){ clearInterval(autoTimer); autoTimer=null; }
+
+  dots.forEach((d,i) => d.addEventListener('click', () => go(i)));
+
+  const cinObs = new IntersectionObserver(entries => {
+    entries[0].isIntersecting ? startAuto() : stopAuto();
+  }, {threshold:0.3});
+  cinObs.observe(outer);
+})();
+
+// ── ROTATING QUOTES ──
+(function(){
+  const items = document.querySelectorAll('#qRot .qi');
+  const dots  = document.querySelectorAll('#qDots .cdot');
+  if(!items.length) return;
+  let qi = 0;
+  function show(i){
+    items[qi].classList.remove('on'); dots[qi].classList.remove('on');
+    qi = i;
+    items[qi].classList.add('on'); dots[qi].classList.add('on');
+  }
+  dots.forEach((d,i) => d.addEventListener('click', () => show(i)));
+  setInterval(() => show((qi+1) % items.length), 4200);
+})();
+
+// ── BOOK 3D TILT ──
+(function(){
+  const bk = document.querySelector('.bk-3d');
+  if(!bk) return;
+  const wrap = bk.parentElement;
+  wrap.addEventListener('mousemove', e => {
+    const r  = wrap.getBoundingClientRect();
+    const xp = (e.clientX - r.left) / r.width  - .5;
+    const yp = (e.clientY - r.top)  / r.height - .5;
+    bk.style.transform = `rotateY(${xp*22}deg) rotateX(${-yp*16}deg)`;
+  });
+  wrap.addEventListener('mouseleave', () => bk.style.transform = 'rotateY(-8deg) rotateX(3deg)');
+})();
+
+// ── REVEALS + DELAYED ──
+(function(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:.12, rootMargin:'0px 0px -50px 0px'});
+  document.querySelectorAll('.reveal,.tw,.ts,.atm-lbl,.aw,.fc,.cli').forEach(el => {
+    if(el.dataset.delay) el.style.transitionDelay = el.dataset.delay + 's';
+    obs.observe(el);
+  });
+  document.querySelectorAll('.fc').forEach((c,i) => c.style.transitionDelay = (i*.08)+'s');
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  CANVAS: Fire + Fog — Khalid Hassan signature
+// ══════════════════════════════════════════════════════════════
+(function(){
+  const canvas = document.getElementById('sigCanvas');
+  const wrap   = document.getElementById('sigWrap');
+  if(!canvas || !wrap) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize(){
+    canvas.width  = wrap.offsetWidth;
+    canvas.height = wrap.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Fog blobs
+  const fogs = Array.from({length:20}, () => ({
+    x: Math.random() * (canvas.width || 1200),
+    y: (canvas.height||300) * (.2 + Math.random() * .8),
+    r: 70 + Math.random() * 140,
+    dx: (.15 + Math.random()*.35) * (Math.random()<.5?1:-1),
+    dy: -.06 - Math.random()*.1,
+    a:  .02 + Math.random()*.05,
+    t:  Math.random() * Math.PI * 2,
+  }));
+
+  // Ember class
+  function Ember(){
+    this.reset = function(){
+      this.x  = (canvas.width||800) * (.3 + Math.random()*.4);
+      this.y  = (canvas.height||300) + 5;
+      this.vx = (Math.random()-.5) * 1.4;
+      this.vy = -(1.8 + Math.random()*2.8);
+      this.a  = .85 + Math.random()*.15;
+      this.s  = 1 + Math.random()*2.2;
+      this.life = Math.floor(Math.random()*120);
+      this.max  = 90 + Math.floor(Math.random()*90);
+      this.hue  = Math.random()<.6 ? 12 : 38;
+    };
+    this.reset();
+    this.update = function(){
+      this.x  += this.vx + Math.sin(this.life*.05)*.25;
+      this.y  += this.vy; this.vy *= .993;
+      this.life++;
+      this.a = (1 - this.life/this.max) * .85;
+      if(this.life >= this.max || this.y < -10) this.reset();
+    };
+    this.draw = function(c){
+      c.save(); c.globalAlpha = this.a;
+      const g = c.createRadialGradient(this.x,this.y,0,this.x,this.y,this.s*2.5);
+      g.addColorStop(0, `hsl(${this.hue},100%,75%)`);
+      g.addColorStop(1, `hsla(${this.hue},80%,35%,0)`);
+      c.fillStyle = g;
+      c.beginPath(); c.arc(this.x,this.y,this.s*2.5,0,Math.PI*2); c.fill();
+      c.restore();
+    };
+  }
+  const embers = Array.from({length:50}, () => new Ember());
+
+  let fr = 0;
+  (function tick(){
+    fr++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    fogs.forEach(p => {
+      p.t  += .012;
+      p.x  += p.dx; p.y += p.dy + Math.sin(p.t)*.12;
+      if(p.x > canvas.width + p.r)  p.x = -p.r;
+      if(p.x < -p.r) p.x = canvas.width + p.r;
+      if(p.y < -p.r) p.y = canvas.height + p.r;
+      const alpha = p.a * (.7 + .3*Math.sin(p.t));
+      const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+      g.addColorStop(0, `rgba(139,0,0,${alpha})`);
+      g.addColorStop(.5,`rgba(70,0,0,${alpha*.25})`);
+      g.addColorStop(1, 'rgba(5,3,5,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    });
+
+    // Gold wisps
+    for(let i=0;i<4;i++){
+      const wx = canvas.width*(.15+i*.23)+Math.sin(fr*.006+i)*50;
+      const wy = canvas.height*(.5+Math.sin(fr*.008+i*.9)*.25);
+      const wr = 90+Math.sin(fr*.01+i)*25;
+      const g2 = ctx.createRadialGradient(wx,wy,0,wx,wy,wr);
+      g2.addColorStop(0,'rgba(200,132,26,.04)');
+      g2.addColorStop(1,'rgba(200,132,26,0)');
+      ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(wx,wy,wr,0,Math.PI*2); ctx.fill();
+    }
+
+    embers.forEach(e => { e.update(); e.draw(ctx); });
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>

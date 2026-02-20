@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الكاتبة حنين سعد حايس — في قلب الجحيم</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    .author-hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 3rem 5rem;
+    }
+    .author-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('images/gnarled-tree.png');
+      background-size: cover; background-position: center;
+      filter: brightness(0.2) saturate(0.3);
+    }
+    .author-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(5,3,5,0.9) 50%, rgba(139,0,0,0.1));
+    }
+    .author-hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: center;
+      width: 100%;
+    }
+    .author-hero-img-wrap {
+      position: relative;
+    }
+    .author-hero-frame {
+      position: relative;
+      display: inline-block;
+      padding: 0;
+    }
+    .author-hero-photo {
+      width: 100%; max-width: 340px;
+      display: block;
+      filter: contrast(1.05) brightness(0.85) saturate(0.9);
+      object-fit: cover; object-position: center top; aspect-ratio: 3/4;
+      min-height: 420px;
+    }
+    /* Feminine ornate frame corners */
+    .auth-corner {
+      position: absolute;
+      width: 50px; height: 50px;
+      opacity: 0.8;
+    }
+    .auth-corner.tl { top: -8px; right: -8px; }
+    .auth-corner.tr { top: -8px; left: -8px; transform: scaleX(-1); }
+    .auth-corner.bl { bottom: -8px; right: -8px; transform: scaleY(-1); }
+    .auth-corner.br { bottom: -8px; left: -8px; transform: scale(-1); }
+    .auth-photo-glow {
+      position: absolute; inset: -20px;
+      background: radial-gradient(ellipse at center, rgba(200,132,26,.08), transparent 70%);
+      pointer-events: none;
+      animation: gPulse 5s ease-in-out infinite;
+    }
+    /* side decorative lines */
+    .auth-line-top, .auth-line-bottom {
+      position: absolute; left: 0; right: 0; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200,132,26,.5), transparent);
+    }
+    .auth-line-top { top: -12px; }
+    .auth-line-bottom { bottom: -12px; }
+    .author-hero-text {}
+    .author-hero-label {
+      font-family: var(--font-accent);
+      font-size: 0.7rem; letter-spacing: 0.35em; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 1.5rem; display: block;
+    }
+    .author-hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--white); line-height: 1.1; margin-bottom: 1rem;
+    }
+    .author-hero-tagline {
+      color: var(--crimson); font-size: 1.1rem; font-weight: 600; margin-bottom: 2rem;
+    }
+    .author-hero-bio {
+      color: var(--fog); font-size: 1rem; line-height: 1.9; margin-bottom: 2.5rem;
+    }
+    .author-hero-stats {
+      display: flex; gap: 3rem; margin-bottom: 2.5rem;
+    }
+    .bio-section {
+      padding: 7rem 3rem;
+      max-width: 900px; margin: 0 auto;
+    }
+    .bio-block {
+      margin-bottom: 4rem;
+      display: grid; grid-template-columns: 120px 1fr; gap: 2rem; align-items: start;
+    }
+    .bio-year {
+      font-family: var(--font-accent);
+      font-size: 2.5rem; color: rgba(139,0,0,0.4);
+      line-height: 1; text-align: center;
+    }
+    .bio-content {}
+    .bio-title { font-family: var(--font-display); font-size: 1.5rem; color: var(--white); margin-bottom: 0.6rem; }
+    .bio-text { color: var(--fog); font-size: 0.95rem; line-height: 1.9; }
+    .passion-section {
+      padding: 6rem 3rem;
+      background: var(--dark);
+      position: relative;
+    }
+    .passion-section::before {
+      content: ''; position: absolute; top:0; left:0; right:0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--crimson), transparent);
+    }
+    .passion-inner { max-width: 1100px; margin: 0 auto; }
+    .passion-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .passion-item {
+      text-align: center; padding: 2rem 1.5rem;
+      border: 1px solid rgba(139,0,0,0.15);
+      transition: all 0.3s;
+    }
+    .passion-item:hover { border-color: rgba(139,0,0,0.4); background: rgba(139,0,0,0.05); }
+    .passion-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .passion-title { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); margin-bottom: 0.5rem; }
+    .passion-desc { color: var(--fog); font-size: 0.85rem; line-height: 1.6; }
+    .quote-author {
+      padding: 5rem 3rem;
+      text-align: center;
+      position: relative;
+      background-image: url('images/well-rope.jpg');
+      background-size: cover; background-position: center;
+      background-attachment: fixed;
+    }
+    .quote-author::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(5,3,5,0.88);
+    }
+    .quote-author-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+    @media (max-width: 768px) {
+      .author-hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .author-hero-photo { max-width: 240px; min-height: 300px; margin: 0 auto; }
+      .author-hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      .bio-block { grid-template-columns: 1fr; }
+      .bio-year { text-align: right; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <nav class="mobile-menu">
+    <button class="close-menu">✕</button>
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="story.html">عالم الرواية</a></li>
+      <li><a href="author.html">الكاتبة</a></li>
+      <li><a href="buy.html">اشتري الكتاب</a></li>
+    </ul>
+  </nav>
+
+  <header class="nav">
+    <a href="index.html" class="nav-logo">
+      <svg viewBox="0 0 28 28" fill="none"><path d="M14 2L4 8V20L14 26L24 20V8L14 2Z" stroke="#c8841a" stroke-width="1.2"/><path d="M14 8L8 11.5V17.5L14 21L20 17.5V11.5L14 8Z" fill="rgba(139,0,0,0.4)" stroke="#8b0000" stroke-width="0.8"/><circle cx="14" cy="14" r="2" fill="#c8841a"/></svg>
+      في قلب الجحيم
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="story.html">عالم الرواية</a></li>
+      <li><a href="author.html">الكاتبة</a></li>
+      <li><a href="buy.html" class="nav-cta">اشتري الآن</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </header>
+
+  <!-- Author Hero -->
+  <section class="author-hero">
+    <div class="author-hero-bg"></div>
+    <div class="author-hero-inner">
+      <div class="author-hero-img-wrap reveal">
+        <div class="author-hero-frame">
+          <div class="auth-photo-glow"></div>
+          <div class="auth-line-top"></div>
+          <img class="author-hero-photo" src="images/author-photo.jpeg" alt="حنين سعد حايس" />
+          <div class="auth-line-bottom"></div>
+          <!-- Ornate corner SVGs -->
+          <svg class="auth-corner tl" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 48 L2 10 Q2 2 10 2 L48 2" stroke="#c8841a" stroke-width="1.2" fill="none"/>
+            <path d="M2 30 Q2 16 16 16 Q2 16 2 2" stroke="rgba(200,132,26,.3)" stroke-width=".6" fill="none"/>
+            <circle cx="2" cy="48" r="2.5" fill="#8b0000"/>
+            <circle cx="48" cy="2" r="2.5" fill="#8b0000"/>
+            <path d="M25 20 L26 23.5 L29.5 24.5 L26 25.5 L25 29 L24 25.5 L20.5 24.5 L24 23.5Z" fill="rgba(200,132,26,.5)"/>
+          </svg>
+          <svg class="auth-corner tr" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 48 L2 10 Q2 2 10 2 L48 2" stroke="#8b0000" stroke-width="1.2" fill="none"/>
+            <circle cx="2" cy="48" r="2.5" fill="#c8841a"/>
+            <circle cx="48" cy="2" r="2.5" fill="#c8841a"/>
+          </svg>
+          <svg class="auth-corner bl" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 48 L2 10 Q2 2 10 2 L48 2" stroke="#8b0000" stroke-width="1.2" fill="none"/>
+            <circle cx="2" cy="48" r="2.5" fill="#c8841a"/>
+            <circle cx="48" cy="2" r="2.5" fill="#c8841a"/>
+          </svg>
+          <svg class="auth-corner br" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 48 L2 10 Q2 2 10 2 L48 2" stroke="#c8841a" stroke-width="1.2" fill="none"/>
+            <circle cx="2" cy="48" r="2.5" fill="#8b0000"/>
+            <circle cx="48" cy="2" r="2.5" fill="#8b0000"/>
+            <path d="M25 20 L26 23.5 L29.5 24.5 L26 25.5 L25 29 L24 25.5 L20.5 24.5 L24 23.5Z" fill="rgba(200,132,26,.5)"/>
+          </svg>
+        </div>
+        </div>
+      </div>
+      <div class="author-hero-text">
+        <span class="author-hero-label">الكاتبة · Haneen Saad Hayes</span>
+        <h1 class="author-hero-name">حنين سعد<br /><span style="color:var(--crimson)">حايس</span></h1>
+        <p class="author-hero-tagline">كاتبة مصرية · ١٨ عاماً · صوت جديد يستحق الانتباه</p>
+        <p class="author-hero-bio">
+          طالبة في الثانوية العامة تُصدر روايتها الأولى في معرض القاهرة الدولي للكتاب ٢٠٢٦.
+          حنين ليست مجرد كاتبة شابة — هي صوت أصيل يجمع بين الشغف العلمي بالطب الشرعي
+          والموهبة الأدبية في سرد قصص التشويق والغموض.
+        </p>
+        <div class="author-hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">١</span>
+            <span class="stat-label">رواية منشورة</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">١٨</span>
+            <span class="stat-label">عام العمر</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">٢٠٢٦</span>
+            <span class="stat-label">معرض القاهرة</span>
+          </div>
+        </div>
+        <a href="buy.html" class="btn-primary"><span>📖 اشتري روايتها</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bio Timeline -->
+  <section class="bio-section">
+    <div class="reveal" style="text-align:center; margin-bottom:4rem;">
+      <h2 class="section-title">السيرة والمسيرة</h2>
+      <p class="section-sub">قصة كاتبة لم تنتظر الكبر لتبدأ</p>
+    </div>
+    <div class="bio-block reveal">
+      <div class="bio-year">🧒</div>
+      <div class="bio-content">
+        <h3 class="bio-title">البداية: شغف قبل الكتابة</h3>
+        <p class="bio-text">منذ المرحلة الإعدادية، بدأت حنين تقرأ وتذاكر في الطب الشرعي وعلم التشريح بدافع الفضول البحثي. هذا الاهتمام المبكر بعالم الأدلة والجريمة العلمية زرع في داخلها بذرة ستنمو لتصبح رواية.</p>
+      </div>
+    </div>
+    <div class="bio-block reveal">
+      <div class="bio-year">✍️</div>
+      <div class="bio-content">
+        <h3 class="bio-title">الكتابة: تحويل الشغف إلى فن</h3>
+        <p class="bio-text">تحوّل الاهتمام العلمي إلى مشروع روائي جاد. قررت حنين أن تكتب رواية تجمع بين دقة الطب الشرعي وإثارة أدب الغموض والتشويق النفسي، في إطار عربي أصيل يعكس قدرتها الأدبية الناضجة.</p>
+      </div>
+    </div>
+    <div class="bio-block reveal">
+      <div class="bio-year">📚</div>
+      <div class="bio-content">
+        <h3 class="bio-title">النشر: دار ملاذ تؤمن بالموهبة</h3>
+        <p class="bio-text">آمنت دار ملاذ للنشر والتوزيع بهذا الصوت الشاب وأصدرت الرواية رسمياً، لتُعرض في معرض القاهرة الدولي للكتاب ٢٠٢٦ — أحد أكبر معارض الكتاب في العالم العربي.</p>
+      </div>
+    </div>
+    <div class="bio-block reveal">
+      <div class="bio-year">🔮</div>
+      <div class="bio-content">
+        <h3 class="bio-title">المستقبل: مجرد البداية</h3>
+        <p class="bio-text">حنين في ١٨ من عمرها تُثبت أن الكتابة الحقيقية لا تعرف سناً. "في قلب الجحيم" ليست إلا بداية مسيرة تعد بالكثير، ونحن ننتظر ما يأتي بعدها بترقب حقيقي.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Passions -->
+  <section class="passion-section">
+    <div class="passion-inner">
+      <div class="reveal" style="text-align:center;">
+        <h2 class="section-title">ما يُلهمها</h2>
+        <p class="section-sub">المصادر التي تُغذي إبداع حنين</p>
+      </div>
+      <div class="passion-grid">
+        <div class="passion-item reveal">
+          <span class="passion-icon">🔬</span>
+          <h3 class="passion-title">الطب الشرعي</h3>
+          <p class="passion-desc">علم الأدلة والتشريح وطرق تحليل الجريمة علمياً.</p>
+        </div>
+        <div class="passion-item reveal" data-delay="0.1">
+          <span class="passion-icon">📖</span>
+          <h3 class="passion-title">أدب الجريمة</h3>
+          <p class="passion-desc">روايات الغموض والتشويق العالمية وكيفية بناء الإيقاع السردي.</p>
+        </div>
+        <div class="passion-item reveal" data-delay="0.2">
+          <span class="passion-icon">🧠</span>
+          <h3 class="passion-title">علم النفس الجنائي</h3>
+          <p class="passion-desc">دوافع الجريمة وكيف يُفكر الجاني ويتحرك.</p>
+        </div>
+        <div class="passion-item reveal" data-delay="0.3">
+          <span class="passion-icon">🌙</span>
+          <h3 class="passion-title">الغموض والأجواء</h3>
+          <p class="passion-desc">خلق عوالم مثيرة تأخذ القارئ إلى مكان لا يستطيع منه الخروج.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Author Quote -->
+  <section class="quote-author">
+    <div class="quote-author-content reveal">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">
+        أردت أن أكتب قصة يشعر فيها القارئ أنه هو المحقق، أن كل دليل يُكتشف هو اكتشافه الشخصي.
+        الكتابة بالنسبة لي ليست هواية — إنها الطريقة الوحيدة التي أفهم بها العالم.
+      </p>
+      <span class="quote-source">— حنين سعد حايس</span>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="buy-section">
+    <div class="buy-content">
+      <span class="buy-eyebrow">أول رواياتها</span>
+      <h2 class="buy-title reveal">اقرأ روايتها<br /><span style="color:var(--crimson)">الأولى</span></h2>
+      <p class="buy-subtitle">واكتشف عالم "في قلب الجحيم"</p>
+      <div class="buy-buttons">
+        <a href="buy.html" class="btn-primary"><span>🛒 اشتري الآن</span></a>
+        <a href="story.html" class="btn-secondary">استكشف العالم</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span class="footer-copy">© ٢٠٢٦ في قلب الجحيم · حنين سعد حايس · دار ملاذ للنشر</span>
+        <span class="footer-designer">تصميم وبرمجة: <a href="#">Khalid Hassan</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
